@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import typing
-from logging import getLogger
-from itertools import chain
 from datetime import datetime, time, timedelta
+from itertools import chain
+from logging import getLogger
 
-from core import Path, Trip, Stop, UserStatus, User, Mobility
+from core import Mobility, Path, Stop, Trip, User, UserStatus
 from environment import Environment
-from event import EventQueue, DepartedEvent, ArrivedEvent, ReservedEvent
+from event import ArrivedEvent, DepartedEvent, EventQueue, ReservedEvent
 
 logger = getLogger(__name__)
 
@@ -113,11 +113,34 @@ class Car(Mobility):
         self.events.enqueue(DepartedEvent(env=self.env, mobility=self))
         self._stop = None
 
+    # def run(self):
+    #     while True:
+    #         if trip := self.trip():
+    #             # 時刻表に従って順番に停車駅に移動する。
+    #             for plan in trip.stop_times_at(self.operation_date):
+    #                 yield self.env.timeout_until(plan.arrival)
+    #                 self._arrive(plan.stop)
+    #                 yield self.env.timeout_until(plan.departure)
+    #                 self._departure()
+
+    #             assert not self.passengers, f"remain users on end: {self}"
+
+    #         else:
+    #             # If there is no operation for the day, wait until the next day.
+    #             yield self.env.timeout_until(
+    #                 datetime.combine(
+    #                     self.current_datetime.date() + timedelta(days=1), time()
+    #                 )
+    #             )
+
     def run(self):
         while True:
             if trip := self.trip():
                 # 時刻表に従って順番に停車駅に移動する。
                 for plan in trip.stop_times_at(self.operation_date):
+                    print(
+                        f"[DEBUG] run: now={self.env.now}, plan.arrival={plan.arrival}, plan.departure={plan.departure}"
+                    )
                     yield self.env.timeout_until(plan.arrival)
                     self._arrive(plan.stop)
                     yield self.env.timeout_until(plan.departure)
@@ -127,6 +150,13 @@ class Car(Mobility):
 
             else:
                 # If there is no operation for the day, wait until the next day.
+                print(
+                    f"[DEBUG] run: no trip for {self.operation_date}, waiting until next day"
+                )
+                print(f"[DEBUG] env.now={self.env.now} (type={type(self.env.now)})")
+                print(
+                    f"[DEBUG] current_datetime={self.current_datetime} (type={type(self.current_datetime)})"
+                )
                 yield self.env.timeout_until(
                     datetime.combine(
                         self.current_datetime.date() + timedelta(days=1), time()

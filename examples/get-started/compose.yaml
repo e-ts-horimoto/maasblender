@@ -1,32 +1,113 @@
+version: "3.9"
+
 services:
   broker:
-    build: ../../src/simulation_broker
+    build:
+      context: ../../src/simulation_broker
     ports:
       - "3000:80"
 
-  walking:
-    build: ../../src/base_simulators/walking
-
   user_model:
-    build: ../../src/user_model/simple
+    build:
+      context: ../../src/user_model/simple
 
-  favorite_model:
-    build: ../../src/user_model/favorite
+  scenario_generator:
+    build:
+      context: ../../src/scenario/generator
 
-  scenario_historical:
-    build: ../../src/scenario/historical
-
+  scenario_commuter:
+    build:
+      context: ../../src/scenario/commuter
+      
   scheduled:
     build: ../../src/base_simulators/scheduled
     ports:
       - "3001:80"
 
+  scheduled2:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3102:80"
+
+  scheduled3:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3103:80"
+
+  scheduled4:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3104:80"
+
+  scheduled5:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3105:80"
+
+  scheduled6:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3106:80"
+
+  scheduled7:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3107:80"
+
+  scheduled8:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3108:80"
+
+  scheduled9:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3109:80"
+      
+  scheduled10:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3110:80"
+
+  scheduled11:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3111:80"
+      
+  scheduled12:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3112:80"
+      
+  scheduled13:
+    build: ../../src/base_simulators/scheduled
+    ports:
+      - "3113:80"
+
   ondemand:
-    build: ../../src/base_simulators/ondemand
+    build:
+      context: ../../src/base_simulators/ondemand
     ports:
       - "3002:80"
 
   planner:
-    build: ../../src/planner/opentripplanner
+    build:
+      context: ../../src/planner/opentripplanner
     ports:
       - "3010:80"
+
+  walking:
+    build:
+      context: ../../src/base_simulators/walking
+
+  evaluation:
+    build:
+      context: ../../src/evaluation/simple
+    ports:
+      - "3020:80"
+
+  bicycle:
+    build:
+      context: ../../src/base_simulators/oneway
+    ports:
+      - "3003:80"

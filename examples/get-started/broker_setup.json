@@ -1,0 +1,487 @@
+{
+  "broker": {
+    "type": "broker",
+    "details": {
+      "writer": {}
+    }
+  },
+  "walking": {
+    "type": "http",
+    "endpoint": "http://walking",
+    "details": {}
+  },
+  "scenario_commuter": {
+    "type": "http",
+    "endpoint": "http://scenario_commuter",
+    "details": {
+      "commuters": {
+        "CU_001": {
+          "org": {
+            "locationId": "富山駅",
+            "lat": 36.7016913,
+            "lng": 137.21017
+          },
+          "dst": {
+            "locationId": "アピア",
+            "lat": 36.6963384,
+            "lng": 137.2274607
+          },
+          "deptOut": 500.0,
+          "deptIn": 1000.0
+        }
+      }
+    }
+  },
+  "scenario_generator": {
+    "type": "http",
+    "endpoint": "http://scenario_generator",
+    "details": {
+      "demands": [
+        {
+          "org": {
+            "locationId": "富山駅",
+            "lat": 36.7016913,
+            "lng": 137.21017
+          },
+          "dst": {
+            "locationId": "アピア",
+            "lat": 36.6963384,
+            "lng": 137.2274607
+          },
+          "begin": 500.0,
+          "end": 1000.0,
+          "expected_demands": 100
+        }
+      ],
+      "seed": 1,
+      "userIDFormat": "GU_%d"
+    }
+  },
+  "gtfs_maidohaya": {
+    "type": "http",
+    "endpoint": "http://scheduled",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_maidohaya.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_kureha": {
+    "type": "http",
+    "endpoint": "http://scheduled2",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_kureha.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_mizuhashi": {
+    "type": "http",
+    "endpoint": "http://scheduled3",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_mizuhashi.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_huchu": {
+    "type": "http",
+    "endpoint": "http://scheduled4",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_huchu.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_yatsuo": {
+    "type": "http",
+    "endpoint": "http://scheduled5",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_yatsuo.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_horikawaminami": {
+    "type": "http",
+    "endpoint": "http://scheduled6",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_horikawaminami.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_jojo": {
+    "type": "http",
+    "endpoint": "http://scheduled7",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_jojo.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_oyama": {
+    "type": "http",
+    "endpoint": "http://scheduled8",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_oyama.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_yamada": {
+    "type": "http",
+    "endpoint": "http://scheduled9",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_yamada.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_chitetsubus": {
+    "type": "http",
+    "endpoint": "http://scheduled10",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_chitetsubus.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_chitetsushinaidensha": {
+    "type": "http",
+    "endpoint": "http://scheduled11",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_chitetsushinaidensha.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_railway_JR": {
+    "type": "http",
+    "endpoint": "http://scheduled12",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_railway_JR.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "gtfs_railway_ainokaze": {
+    "type": "http",
+    "endpoint": "http://scheduled13",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_railway_ainokaze.zip"
+        }
+      ],
+      "mobility": {
+        "capacity": 20
+      }
+    }
+  },
+  "flex": {
+    "type": "http",
+    "endpoint": "http://ondemand",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gtfs_flex.zip"
+        }
+      ],
+      "network": {
+        "fetch_url": "http://planner/matrix"
+      },
+      "board_time": 0,
+      "max_delay_time": 10,
+      "mobility_speed": 250,
+      "mobilities": [
+        {
+          "mobility_id": "F_001",
+          "trip_id": "ondemand_trip",
+          "capacity": 10,
+          "stop": "富山駅前"
+        }
+      ]
+    }
+  },
+  "BICYCLE": {
+    "type": "http",
+    "endpoint": "http://bicycle",
+    "details": {
+      "reference_time": "20250602",
+      "input_files": [
+        {
+          "filename": "gbfs.zip"
+        }
+      ]
+    }
+  },
+  "planner": {
+    "type": "planner",
+    "endpoint": "http://planner",
+    "details": {
+      "otp_config": {
+        "input_files": [
+          {
+            "filename": "otp-config.zip"
+          }
+        ]
+      },
+      "networks": {
+        "gtfs_maidohaya": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_maidohaya.zip"
+            }
+          ],
+          "agency_id": "7230001002032"
+        },
+        "gtfs_kureha": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_kureha.zip"
+            }
+          ],
+          "agency_id": "8230002005561"
+        },
+        "gtfs_mizuhashi": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_mizuhashi.zip"
+            }
+          ],
+          "agency_id": "4230001000047"
+        },
+        "gtfs_huchu": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_huchu.zip"
+            }
+          ],
+          "agency_id": "9000020162019"
+        },
+        "gtfs_yatsuo": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_yatsuo.zip"
+            }
+          ],
+          "agency_id": "9000020162019"
+        },
+        "gtfs_horikawaminami": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_horikawaminami.zip"
+            }
+          ],
+          "agency_id": "9000020162019"
+        },
+        "gtfs_jojo": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_jojo.zip"
+            }
+          ],
+          "agency_id": "9000020162019"
+        },
+        "gtfs_oyama": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_oyama.zip"
+            }
+          ],
+          "agency_id": "4230001000047"
+        },
+        "gtfs_yamada": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_yamada.zip"
+            }
+          ],
+          "agency_id": "9000020162019"
+        },
+        "gtfs_chitetsubus": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_chitetsubus.zip"
+            }
+          ],
+          "agency_id": "5230001002133_1"
+        },
+        "gtfs_chitetsushinaidensha_1": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_chitetsushinaidensha.zip"
+            }
+          ],
+          "agency_id": "5230001002133_2"
+        },
+        "gtfs_railway_JR": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_railway_JR.zip"
+            }
+          ],
+          "agency_id": "1120001059675_1"
+        },
+        "gtfs_railway_ainokaze": {
+          "type": "gtfs",
+          "input_files": [
+            {
+              "filename": "gtfs_railway_ainokaze.zip"
+            }
+          ],
+          "agency_id": "2230001014486_1"
+        },
+        "flex": {
+          "type": "gtfs_flex",
+          "input_files": [
+            {
+              "filename": "gtfs_flex.zip"
+            }
+          ],
+          "mobility_meters_per_minute": 250,
+          "expected_waiting_time": 5,
+          "start_window": 0,
+          "end_window": 1440
+        },
+        "BICYCLE": {
+          "type": "gbfs",
+          "input_files": [
+            {
+              "filename": "gbfs.zip"
+            }
+          ],
+          "mobility_meters_per_minute": 2000,
+          "expected_waiting_time": 5,
+          "start_window": 0,
+          "end_window": 1440
+        }
+      },
+      "reference_time": "20250602",
+      "walking_meters_per_minute": 60.0,
+      "max_walk_distance_meters": 1000,
+      "modes": [
+        {
+          "modes": [{ "mode": "BICYCLE", "qualifier": "RENT" }]
+        },
+        {
+          "modes": [{ "mode": "WALK" }]
+        },
+        {
+          "modes": [{ "mode": "TRANSIT" }]
+        },
+        {
+          "modes": [{ "mode": "FLEX", "qualifier": "DIRECT" }]
+        }
+      ]
+    }
+  },
+  "user": {
+    "type": "http",
+    "endpoint": "http://user_model",
+    "details": {
+      "planner": {
+        "endpoint": "http://planner/plan"
+      }
+    }
+  },
+  "evaluation": {
+    "type": "http",
+    "endpoint": "http://evaluation",
+    "details": {
+      "planner": {
+        "endpoint": "http://broker/plan"
+      },
+      "reservable": {
+        "endpoint": "http://broker/reservable"
+      }
+    }
+  }
+}
